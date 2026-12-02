@@ -52,6 +52,103 @@
       overflow-y: auto;
     }
     .code-comment { color: #666; }
+
+    /* Interactive 4-DOF Master-Slave Mimic Simulator */
+    .mimic-sim {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      margin-top: 0.75rem;
+    }
+    @media (max-width: 780px) {
+      .mimic-sim { grid-template-columns: 1fr; }
+    }
+    .mimic-ctrl {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.025);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .mimic-ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent, #00f0ff);
+    }
+    .mimic-mode-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 0.65rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .mimic-mode-btn.is-on {
+      border-color: var(--accent, #00f0ff);
+      color: var(--accent, #00f0ff);
+    }
+    .mimic-slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      font-size: 0.72rem;
+      color: #bbb;
+    }
+    .mimic-slider-row div {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Courier New', monospace;
+    }
+    .mimic-slider-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent, #00f0ff);
+      cursor: pointer;
+    }
+    .mimic-adc {
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+      color: #e5e5e5;
+      text-align: center;
+      padding-top: 0.25rem;
+      border-top: 1px dashed var(--line);
+    }
+    .mimic-grip-btn {
+      border: 1px solid var(--accent, #00f0ff);
+      background: rgba(0, 240, 255, 0.10);
+      color: var(--accent, #00f0ff);
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      padding: 0.55rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mimic-grip-btn.is-gripped {
+      background: var(--accent, #00f0ff);
+      color: #0a0a0a;
+    }
+    .mimic-stage-wrap {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #090b0f;
+      overflow: hidden;
+      height: 280px;
+    }
+    #mimic-arm-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
   </style>
 </head>
 <body>
@@ -78,6 +175,39 @@
       <div class="hero-title">
         <h1>4-DOF Robotic Arm</h1>
         <p class="hero-subtitle">A compact, 3D-printed robotic arm controlled by a miniature mimic controller — potentiometer motion on the mini controller is captured and replicated on the main arm in real time.</p>
+      </div>
+
+      <!-- Interactive Master-Slave Mimic Kinematics Simulator -->
+      <div class="grid-item detail-card wide">
+        <div class="label-row">
+          <span>Interactive Mimic Telemetry — "Move It Once, It Moves Too"</span>
+          <span class="arrow" id="mimic-phase-label">MASTER &rarr; SLAVE</span>
+        </div>
+        <div class="mimic-sim">
+          <div class="mimic-ctrl">
+            <div class="mimic-ctrl-head">
+              <span>Master Controller</span>
+              <button type="button" id="mimic-auto-btn" class="mimic-mode-btn is-on">Auto Demo</button>
+            </div>
+            <label class="mimic-slider-row">
+              <div><span>D1 BASE</span><span id="val-d1">90&deg;</span></div>
+              <input type="range" id="ctrl-d1" min="0" max="100" value="50">
+            </label>
+            <label class="mimic-slider-row">
+              <div><span>D2 SHOULDER</span><span id="val-d2">65&deg;</span></div>
+              <input type="range" id="ctrl-d2" min="0" max="100" value="40">
+            </label>
+            <label class="mimic-slider-row">
+              <div><span>D3 ELBOW</span><span id="val-d3">55&deg;</span></div>
+              <input type="range" id="ctrl-d3" min="0" max="100" value="45">
+            </label>
+            <div class="mimic-adc" id="mimic-adc-readout">ADC: 0512 (0–5 V &rarr; 0–180&deg;)</div>
+            <button type="button" id="mimic-grip-btn" class="mimic-grip-btn">GRIP TARGET</button>
+          </div>
+          <div class="mimic-stage-wrap">
+            <canvas id="mimic-arm-canvas"></canvas>
+          </div>
+        </div>
       </div>
 
       <!-- Objective card -->
@@ -239,5 +369,201 @@ JointAngles calculateInverseKinematics(float x, float y, float z) {
   </div>
 
   <script type="module" src="../glass-button.js"></script>
+  <script>
+    (function () {
+      const canvas = document.getElementById('mimic-arm-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const s1 = document.getElementById('ctrl-d1');
+      const s2 = document.getElementById('ctrl-d2');
+      const s3 = document.getElementById('ctrl-d3');
+      const v1 = document.getElementById('val-d1');
+      const v2 = document.getElementById('val-d2');
+      const v3 = document.getElementById('val-d3');
+      const adcEl = document.getElementById('mimic-adc-readout');
+      const gripBtn = document.getElementById('mimic-grip-btn');
+      const autoBtn = document.getElementById('mimic-auto-btn');
+      const phaseEl = document.getElementById('mimic-phase-label');
+
+      let autoMode = true;
+      let manualGrip = false;
+      let startTs = performance.now();
+      const trail = [];
+
+      const THEME_HEX = { cyan: '#00f0ff', amber: '#ffb000', green: '#00ff66', mono: '#ffffff' };
+      const getAccent = () => THEME_HEX[document.documentElement.getAttribute('data-theme')] || '#00f0ff';
+
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const easeIO = (t) => { t = clamp01(t); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+
+      function computeFK(w, h, p1, p2, p3) {
+        const baseX = w * 0.52 + lerp(-34, 34, p1);
+        const baseY = h * 0.80;
+        const sAng = lerp(-2.05, -0.95, p2);
+        const eAng = lerp(1.25, 0.35, p3);
+        const l1 = Math.min(w, h) * 0.34;
+        const l2 = Math.min(w, h) * 0.29;
+        const jx = baseX + Math.cos(sAng) * l1;
+        const jy = baseY + Math.sin(sAng) * l1;
+        const ex = jx + Math.cos(sAng + eAng) * l2;
+        const ey = jy + Math.sin(sAng + eAng) * l2;
+        return { baseX, baseY, jx, jy, ex, ey };
+      }
+
+      function pauseAuto() {
+        autoMode = false;
+        autoBtn.classList.remove('is-on');
+      }
+      [s1, s2, s3].forEach((el) => el.addEventListener('input', pauseAuto));
+      gripBtn.addEventListener('click', () => {
+        pauseAuto();
+        manualGrip = !manualGrip;
+        gripBtn.classList.toggle('is-gripped', manualGrip);
+        gripBtn.textContent = manualGrip ? 'GRIPPED' : 'GRIP TARGET';
+      });
+      autoBtn.addEventListener('click', () => {
+        autoMode = !autoMode;
+        autoBtn.classList.toggle('is-on', autoMode);
+        if (autoMode) startTs = performance.now();
+      });
+
+      function render(now) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(240, Math.floor(rect.width));
+        const h = Math.max(200, Math.floor(rect.height));
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const accent = getAccent();
+        let p1, p2, p3, gripped;
+
+        if (autoMode) {
+          const cycle = ((now - startTs) / 1000) % 4.4;
+          p1 = cycle < 1.2 ? easeIO(cycle / 1.2) : (cycle < 3.0 ? 1 - easeIO((cycle - 2.2) / 0.8) * 0.7 : lerp(0.3, 0, easeIO((cycle - 3.0) / 1.2)));
+          p2 = cycle < 1.0 ? 0.25 : (cycle < 2.1 ? lerp(0.25, 0.85, easeIO((cycle - 1.0) / 1.1)) : lerp(0.85, 0.25, easeIO((cycle - 2.6) / 1.4)));
+          p3 = cycle < 1.0 ? 0.25 : (cycle < 2.1 ? lerp(0.25, 0.80, easeIO((cycle - 1.0) / 1.1)) : lerp(0.80, 0.25, easeIO((cycle - 2.6) / 1.4)));
+          gripped = cycle >= 2.0 && cycle < 3.4;
+
+          s1.value = Math.round(p1 * 100);
+          s2.value = Math.round(p2 * 100);
+          s3.value = Math.round(p3 * 100);
+          gripBtn.classList.toggle('is-gripped', gripped);
+          gripBtn.textContent = gripped ? 'GRIPPED' : 'GRIP TARGET';
+          phaseEl.textContent = gripped ? 'GRIP & PLACE' : (cycle < 1.2 ? '0–5 V → 0–180°' : 'MASTER → SLAVE');
+        } else {
+          p1 = Number(s1.value) / 100;
+          p2 = Number(s2.value) / 100;
+          p3 = Number(s3.value) / 100;
+          gripped = manualGrip;
+          phaseEl.textContent = gripped ? 'MANUAL GRIP' : 'MANUAL MIMIC';
+        }
+
+        v1.textContent = `${Math.round(p1 * 180)}°`;
+        v2.textContent = `${Math.round(p2 * 180)}°`;
+        v3.textContent = `${Math.round(p3 * 180)}°`;
+        const adc = Math.round(((p1 + p2 + p3) / 3) * 1023);
+        adcEl.textContent = `ADC: ${String(adc).padStart(4, '0')} (0–5 V → 0–180°)`;
+
+        // Workbench ground line
+        ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(28, h * 0.85);
+        ctx.lineTo(w - 28, h * 0.85);
+        ctx.stroke();
+
+        // Incoming signal pulse line from controller edge to arm base
+        const fk = computeFK(w, h, p1, p2, p3);
+        ctx.save();
+        ctx.setLineDash([4, 6]);
+        ctx.strokeStyle = 'rgba(255,255,255,0.20)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, fk.baseY);
+        ctx.lineTo(fk.baseX, fk.baseY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        const pulseX = ((now * 0.14) % Math.max(40, fk.baseX));
+        ctx.beginPath();
+        ctx.arc(pulseX, fk.baseY, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = accent;
+        ctx.fill();
+        ctx.restore();
+
+        // Record trajectory trail
+        trail.push({ x: fk.ex, y: fk.ey });
+        if (trail.length > 14) trail.shift();
+        for (let i = 0; i < trail.length - 1; i++) {
+          const alpha = ((i + 1) / trail.length) * 0.35;
+          ctx.beginPath();
+          ctx.arc(trail[i].x, trail[i].y, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = accent;
+          ctx.globalAlpha = alpha;
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Arm links & base
+        ctx.fillStyle = 'rgba(255,255,255,0.18)';
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(fk.baseX - 34, fk.baseY, 68, 14, 4);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#f0ede8';
+        ctx.lineWidth = 9;
+        ctx.beginPath(); ctx.moveTo(fk.baseX, fk.baseY); ctx.lineTo(fk.jx, fk.jy); ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(240,237,232,0.75)';
+        ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.moveTo(fk.jx, fk.jy); ctx.lineTo(fk.ex, fk.ey); ctx.stroke();
+
+        // 2-Jaw gripper
+        const spread = gripped ? 4 : 11;
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(fk.ex, fk.ey); ctx.lineTo(fk.ex - 10, fk.ey + 13); ctx.lineTo(fk.ex - spread, fk.ey + 22);
+        ctx.moveTo(fk.ex, fk.ey); ctx.lineTo(fk.ex + 10, fk.ey + 13); ctx.lineTo(fk.ex + spread, fk.ey + 22);
+        ctx.stroke();
+
+        // Hinge pins
+        for (const [jx, jy, jr] of [[fk.baseX, fk.baseY, 5], [fk.jx, fk.jy, 6], [fk.ex, fk.ey, 4.5]]) {
+          ctx.beginPath();
+          ctx.arc(jx, jy, jr, 0, Math.PI * 2);
+          ctx.fillStyle = '#090b0f';
+          ctx.fill();
+          ctx.strokeStyle = '#f0ede8';
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+        }
+
+        // Target dot (rides inside gripper when gripped)
+        const pickup = computeFK(w, h, 1, 0.85, 0.80);
+        const dotX = gripped ? fk.ex : pickup.ex;
+        const dotY = gripped ? fk.ey + 17 : pickup.ey + 17;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(dotX, dotY, gripped ? 8 : 7, 0, Math.PI * 2);
+        ctx.fillStyle = accent;
+        ctx.shadowColor = accent;
+        ctx.shadowBlur = 14;
+        ctx.fill();
+        ctx.restore();
+
+        requestAnimationFrame(render);
+      }
+      requestAnimationFrame(render);
+    })();
+  </script>
 </body>
 </html>

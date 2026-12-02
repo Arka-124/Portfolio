@@ -1322,9 +1322,33 @@ html.preloader-active .dot-preloader {
   animation: kinetic-radar-sweep 3.2s linear infinite;
 }
 
+.kinetic-glyph.is-active .glyph-dial-knob {
+  transform-origin: 44px 112px;
+  animation: kinetic-dial-turn 3.2s ease-in-out infinite alternate;
+}
+
+.kinetic-glyph.is-active .glyph-signal-trace {
+  animation: kinetic-signal-flow 1.4s linear infinite;
+}
+
+.kinetic-glyph.is-active .glyph-arm-shoulder {
+  transform-origin: 118px 170px;
+  animation: kinetic-arm-base 3.2s ease-in-out infinite alternate;
+}
+
 .kinetic-glyph.is-active .glyph-arm-fore {
-  transform-origin: 112px 96px;
-  animation: kinetic-arm-flex 2.8s ease-in-out infinite alternate;
+  transform-origin: 136px 112px;
+  animation: kinetic-arm-flex 3.2s ease-in-out infinite alternate;
+}
+
+.kinetic-glyph.is-active .glyph-jaw-top {
+  transform-origin: 176px 82px;
+  animation: kinetic-jaw-clamp-top 3.2s ease-in-out infinite alternate;
+}
+
+.kinetic-glyph.is-active .glyph-jaw-bot {
+  transform-origin: 176px 82px;
+  animation: kinetic-jaw-clamp-bot 3.2s ease-in-out infinite alternate;
 }
 
 .kinetic-glyph.is-active .glyph-shackle {
@@ -1345,9 +1369,34 @@ html.preloader-active .dot-preloader {
   to   { transform: rotate(360deg); }
 }
 
+@keyframes kinetic-dial-turn {
+  0%   { transform: rotate(-68deg); }
+  100% { transform: rotate(62deg); }
+}
+
+@keyframes kinetic-signal-flow {
+  from { stroke-dashoffset: 18; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes kinetic-arm-base {
+  0%   { transform: rotate(-10deg); }
+  100% { transform: rotate(8deg); }
+}
+
 @keyframes kinetic-arm-flex {
   0%   { transform: rotate(-16deg); }
-  100% { transform: rotate(18deg); }
+  100% { transform: rotate(16deg); }
+}
+
+@keyframes kinetic-jaw-clamp-top {
+  0%, 40%  { transform: rotate(-14deg); }
+  80%, 100% { transform: rotate(4deg); }
+}
+
+@keyframes kinetic-jaw-clamp-bot {
+  0%, 40%  { transform: rotate(14deg); }
+  80%, 100% { transform: rotate(-4deg); }
 }
 
 @keyframes kinetic-lock-snap {

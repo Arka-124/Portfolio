@@ -410,14 +410,35 @@
                 <circle cx="164" cy="96" r="4" fill="#ffffff"/>
               </svg>
 
-              <!-- 02: 2-Link Robotic Arm Joint Pivot -->
+              <!-- 02: Master-Slave 4-DOF Mimic Kinematics -->
               <svg class="kinetic-glyph" viewBox="0 0 220 220" fill="none">
-                <rect x="44" y="168" width="132" height="10" rx="4" fill="rgba(255,255,255,0.16)"/>
-                <line x1="74" y1="168" x2="112" y2="96" stroke="#f0ede8" stroke-width="8" stroke-linecap="round"/>
-                <line class="glyph-arm-fore" x1="112" y1="96" x2="168" y2="62" stroke="rgba(240,237,232,0.75)" stroke-width="6" stroke-linecap="round"/>
-                <circle cx="74" cy="168" r="7" fill="#ffffff"/>
-                <circle class="glyph-dot" cx="112" cy="96" r="11" fill="var(--accent)"/>
-                <circle cx="168" cy="62" r="6" stroke="var(--accent)" stroke-width="2.5"/>
+                <!-- Master potentiometer dial (left) -->
+                <circle cx="44" cy="112" r="22" stroke="rgba(255,255,255,0.22)" stroke-width="1.6" fill="rgba(255,255,255,0.03)"/>
+                <circle class="glyph-dial-ring" cx="44" cy="112" r="22" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="36 105"/>
+                <g class="glyph-dial-knob">
+                  <circle class="glyph-dot" cx="44" cy="96" r="4.5" fill="var(--accent)"/>
+                </g>
+                <!-- Signal trace from dial -> arm base -->
+                <path class="glyph-signal-trace" d="M68 112 H96 V170 H118" stroke="var(--accent-border)" stroke-width="1.6" stroke-dasharray="4 5"/>
+                <!-- Subtle motion-trail dots along wrist arc -->
+                <circle class="glyph-trail-dot t1" cx="154" cy="70" r="2.2" fill="var(--accent)" opacity="0.28"/>
+                <circle class="glyph-trail-dot t2" cx="164" cy="76" r="2.6" fill="var(--accent)" opacity="0.45"/>
+                <!-- Side-view 4-DOF Arm & Base -->
+                <rect x="92" y="170" width="54" height="9" rx="4" fill="rgba(255,255,255,0.16)" stroke="var(--accent-border)" stroke-width="1"/>
+                <g class="glyph-arm-shoulder">
+                  <line x1="118" y1="170" x2="136" y2="112" stroke="#f0ede8" stroke-width="7.5" stroke-linecap="round"/>
+                  <g class="glyph-arm-fore">
+                    <line x1="136" y1="112" x2="176" y2="82" stroke="rgba(240,237,232,0.78)" stroke-width="6" stroke-linecap="round"/>
+                    <!-- 2-jaw gripper -->
+                    <path class="glyph-jaw-top" d="M176 82 L188 74 L195 79" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path class="glyph-jaw-bot" d="M176 82 L186 92 L194 87" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="176" cy="82" r="4" fill="#14171d" stroke="#f0ede8" stroke-width="1.5"/>
+                  </g>
+                  <circle cx="136" cy="112" r="5" fill="#14171d" stroke="#f0ede8" stroke-width="1.8"/>
+                </g>
+                <circle cx="118" cy="170" r="5" fill="#ffffff"/>
+                <!-- Target dot gripped at tip -->
+                <circle class="glyph-dot glyph-target-dot" cx="192" cy="83" r="6" fill="var(--accent)"/>
               </svg>
 
               <!-- 03: Air-Gapped Lock Core -->
