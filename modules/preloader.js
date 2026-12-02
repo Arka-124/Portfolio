@@ -48,7 +48,7 @@ export function initDotPreloader() {
   window.addEventListener('keydown', onKey, { once: true });
 
   // Hard safety fallback so preloader never blocks UI
-  const safetyTimer = setTimeout(dismissNow, 2400);
+  const safetyTimer = setTimeout(dismissNow, 3400);
 
   // Compute exact landing coordinates for the period of "AD." logo
   const snapDotToLogo = () => {
@@ -62,7 +62,7 @@ export function initDotPreloader() {
       const dx = targetX - (dotRect.left + dotRect.width / 2);
       const dy = targetY - (dotRect.top + dotRect.height / 2);
 
-      dot.style.transition = 'transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s ease, height 0.35s ease, opacity 0.25s ease 0.32s';
+      dot.style.transition = 'transform 0.82s cubic-bezier(0.22, 1, 0.36, 1), width 0.5s ease, height 0.5s ease, opacity 0.28s ease 0.66s';
       dot.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(0.45)`;
       dot.classList.add('is-streaking');
     }
@@ -72,23 +72,23 @@ export function initDotPreloader() {
       clearTimeout(safetyTimer);
       window.removeEventListener('keydown', onKey);
       dismissNow();
-    }, 460);
+    }, 840);
   };
 
-  // Phase sequence: 0ms converging streaks -> 350ms kinetic word -> 950ms logo snap
+  // Phase sequence: 0ms converging streaks -> 360ms kinetic words -> 1220ms slower dot glide to AD.
   requestAnimationFrame(() => {
     preloader.classList.add('phase-converge');
     setTimeout(() => {
       if (completed) return;
       preloader.classList.add('phase-type');
       words.forEach((w, idx) => {
-        setTimeout(() => w.classList.add('in'), idx * 110);
+        setTimeout(() => w.classList.add('in'), idx * 135);
       });
-    }, 320);
+    }, 360);
 
     setTimeout(() => {
       if (completed) return;
       snapDotToLogo();
-    }, 1050);
+    }, 1220);
   });
 }

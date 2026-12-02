@@ -916,7 +916,7 @@
   flex-direction: column;
   gap: 1.5rem;
   overflow: hidden;
-  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease;
+  transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.28s, visibility 0.56s ease 0.28s;
 }
 
 html.preloader-active .dot-preloader {
