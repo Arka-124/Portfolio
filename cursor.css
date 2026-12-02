@@ -91,3 +91,86 @@ body.clicking .cursor-outline {
     transform: translate(-50%, -50%) scale(1.6);
   }
 }
+
+/* ============================================================
+   CAD DRAFTING CROSSHAIR RETICLE (Hovering Cards & Tech Stack)
+   ============================================================ */
+.cursor-outline::before,
+.cursor-outline::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cursor-outline::before {
+  width: 190px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-border, rgba(0, 240, 255, 0.45)) 32%, transparent 45%, transparent 55%, var(--accent-border, rgba(0, 240, 255, 0.45)) 68%, transparent);
+}
+
+.cursor-outline::after {
+  width: 1px;
+  height: 190px;
+  background: linear-gradient(180deg, transparent, var(--accent-border, rgba(0, 240, 255, 0.45)) 32%, transparent 45%, transparent 55%, var(--accent-border, rgba(0, 240, 255, 0.45)) 68%, transparent);
+}
+
+body.hovering-precision .cursor-outline::before,
+body.hovering-precision .cursor-outline::after {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.cursor-coords-tag {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translate(22px, 22px);
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.8px;
+  color: var(--accent, #00f0ff);
+  background: rgba(10, 10, 10, 0.85);
+  border: 1px solid var(--accent-border, rgba(0, 240, 255, 0.35));
+  padding: 2px 6px;
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2147483647 !important;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+body.hovering-precision .cursor-coords-tag {
+  opacity: 0.92;
+}
+
+/* ============================================================
+   DOT-ZOOM INTER-PAGE TRANSITION VEIL
+   ============================================================ */
+.page-dot-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483600;
+  background: #0a0a0a;
+  pointer-events: none;
+  will-change: clip-path;
+}
+
+.page-dot-veil::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent, #00f0ff);
+  box-shadow: 0 0 28px var(--accent, #00f0ff);
+  left: var(--veil-x, 50%);
+  top: var(--veil-y, 50%);
+  transform: translate(-50%, -50%);
+  opacity: 0.85;
+}

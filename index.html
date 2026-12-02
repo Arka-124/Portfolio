@@ -31,6 +31,10 @@
         if (savedTheme) {
           document.documentElement.setAttribute('data-theme', savedTheme);
         }
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduced && sessionStorage.getItem('arka_preloader_done') !== '1') {
+          document.documentElement.classList.add('preloader-active');
+        }
       } catch (_) {}
     })();
   </script>
@@ -42,6 +46,26 @@
   <link rel="stylesheet" href="interactive.css">
 </head>
 <body>
+
+  <!-- Dot-Birth Preloader (First Session Visit Only) -->
+  <div id="dot-preloader" class="dot-preloader" aria-hidden="true">
+    <div class="preloader-funnel">
+      <span class="funnel-streak s1"></span>
+      <span class="funnel-streak s2"></span>
+      <span class="funnel-streak s3"></span>
+      <span class="funnel-streak s4"></span>
+      <span class="funnel-streak s5"></span>
+      <span class="funnel-streak s6"></span>
+    </div>
+    <div class="preloader-reticle"></div>
+    <div class="preloader-dot"></div>
+    <div class="preloader-type">
+      <span class="preloader-word-mask"><span class="preloader-word">Robotics</span></span>
+      <span class="preloader-word-mask"><span class="preloader-word accent">AI / ML</span></span>
+      <span class="preloader-word-mask"><span class="preloader-word">Systems</span></span>
+    </div>
+    <button type="button" class="preloader-skip" tabindex="-1">SKIP // PRESS ANY KEY</button>
+  </div>
 
   <!-- Custom Cursor -->
   <div class="cursor-dot"></div>
@@ -317,17 +341,94 @@
     </section>
 
     <!-- ============================================================
-         ORIGINS / INITIAL PORTFOLIO
+         KINETIC DISCIPLINE INTERLUDE / INITIAL PORTFOLIO
          ============================================================ -->
-    <section id="origins" class="section-container reveal">
-      <div class="origins-grid">
-        <div class="origins-left">
-          <h2 class="origins-heading">
-            <span class="drop-cap">I</span>nitial <span class="drop-cap">P</span>ortfolio
-          </h2>
+    <section id="origins" class="section-container kinetic-section" aria-label="Engineering Disciplines">
+      <div class="kinetic-sticky-wrap">
+        <div class="kinetic-top-bar">
+          <span class="section-eyebrow">Engineering Focus // 01&ndash;04</span>
+          <div class="kinetic-progress-track" aria-hidden="true">
+            <div class="kinetic-progress-fill"></div>
+          </div>
         </div>
-        <div class="origins-right">
-          <p class="origins-desc">This collection showcases the earliest phase of my development journey. It reflects the foundational skills, exploratory thinking, and early logic that set the direction for my current work. These projects represent the starting point of my craft where experimentation and a growing understanding of software architecture came together.</p>
+
+        <div class="kinetic-stage-grid">
+          <div class="kinetic-left">
+            <h2 class="kinetic-headline">
+              <span class="kinetic-prefix">I engineer</span>
+              <span class="kinetic-slot-viewport" aria-live="polite">
+                <span class="kinetic-word is-active">rovers.</span>
+                <span class="kinetic-word">kinematics.</span>
+                <span class="kinetic-word">air-gapped.</span>
+                <span class="kinetic-word">intelligence.</span>
+              </span>
+            </h2>
+
+            <div class="kinetic-desc-wrap">
+              <p class="kinetic-desc-item is-active">
+                <strong>Autonomous Haul-Road Scout Rovers</strong> — Multi-sensor LiDAR + ultrasonic + IMU fusion built to navigate zero-visibility open-cast mines with real-time 3D WebGL telemetry.
+              </p>
+              <p class="kinetic-desc-item">
+                <strong>4-DOF Robotic Kinematics</strong> — Dual-mode master&ndash;slave mimic control &amp; trajectory replication engineered on ATmega328P microcontrollers and custom C++ firmware.
+              </p>
+              <p class="kinetic-desc-item">
+                <strong>Zero-Telemetry Local Utilities</strong> — Client-side GPU transcoding, deterministic releases, and offline file pipelines that never touch an external network socket.
+              </p>
+              <p class="kinetic-desc-item">
+                <strong>Applied AI &amp; NLP Pipelines</strong> — FastAPI conversational retrieval agents powered by TF-IDF vectorization, cosine ranking, PyTorch sentiment models, and clean data flows.
+              </p>
+            </div>
+
+            <div class="kinetic-pillar-pills" role="group" aria-label="Select discipline">
+              <button type="button" class="kinetic-pillar-pill is-active" aria-pressed="true">01 Rovers</button>
+              <button type="button" class="kinetic-pillar-pill" aria-pressed="false">02 Kinematics</button>
+              <button type="button" class="kinetic-pillar-pill" aria-pressed="false">03 Air-Gapped</button>
+              <button type="button" class="kinetic-pillar-pill" aria-pressed="false">04 AI / NLP</button>
+            </div>
+          </div>
+
+          <div class="kinetic-right">
+            <div class="kinetic-glyph-stage" data-active-index="0" aria-hidden="true">
+              <div class="kinetic-reticle-axes"></div>
+
+              <!-- 01: LiDAR Scout Sweep -->
+              <svg class="kinetic-glyph is-active" viewBox="0 0 220 220" fill="none">
+                <circle cx="110" cy="110" r="82" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 6"/>
+                <circle cx="110" cy="110" r="52" stroke="rgba(255,255,255,0.18)"/>
+                <path class="glyph-sweep" d="M110 110 L185 68 A84 84 0 0 1 185 152 Z" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="1.2"/>
+                <circle class="glyph-dot" cx="110" cy="110" r="10" fill="var(--accent)"/>
+                <circle cx="164" cy="96" r="4" fill="#ffffff"/>
+              </svg>
+
+              <!-- 02: 2-Link Robotic Arm Joint Pivot -->
+              <svg class="kinetic-glyph" viewBox="0 0 220 220" fill="none">
+                <rect x="44" y="168" width="132" height="10" rx="4" fill="rgba(255,255,255,0.16)"/>
+                <line x1="74" y1="168" x2="112" y2="96" stroke="#f0ede8" stroke-width="8" stroke-linecap="round"/>
+                <line class="glyph-arm-fore" x1="112" y1="96" x2="168" y2="62" stroke="rgba(240,237,232,0.75)" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="74" cy="168" r="7" fill="#ffffff"/>
+                <circle class="glyph-dot" cx="112" cy="96" r="11" fill="var(--accent)"/>
+                <circle cx="168" cy="62" r="6" stroke="var(--accent)" stroke-width="2.5"/>
+              </svg>
+
+              <!-- 03: Air-Gapped Lock Core -->
+              <svg class="kinetic-glyph" viewBox="0 0 220 220" fill="none">
+                <path class="glyph-shackle" d="M80 96 V72 A30 30 0 0 1 140 72 V96" stroke="#f0ede8" stroke-width="8" stroke-linecap="round"/>
+                <rect x="64" y="96" width="92" height="72" rx="14" stroke="rgba(255,255,255,0.28)" stroke-width="2" fill="rgba(255,255,255,0.04)"/>
+                <circle class="glyph-dot" cx="110" cy="132" r="11" fill="var(--accent)"/>
+                <line x1="36" y1="132" x2="54" y2="132" stroke="var(--accent-border)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <line x1="166" y1="132" x2="184" y2="132" stroke="var(--accent-border)" stroke-width="1.5" stroke-dasharray="3 3"/>
+              </svg>
+
+              <!-- 04: Neural Vector Orbit -->
+              <svg class="kinetic-glyph" viewBox="0 0 220 220" fill="none">
+                <ellipse cx="110" cy="110" rx="78" ry="34" transform="rotate(-28 110 110)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+                <ellipse cx="110" cy="110" rx="78" ry="34" transform="rotate(28 110 110)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+                <circle class="glyph-orbit-node" cx="172" cy="76" r="5" fill="#ffffff"/>
+                <circle cx="48" cy="144" r="5" fill="#ffffff"/>
+                <circle class="glyph-dot" cx="110" cy="110" r="12" fill="var(--accent)"/>
+              </svg>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -643,6 +744,34 @@
           </p>
         </div>
 
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCALE MATRIX -> HALFTONE PORTRAIT MORPH
+         ============================================================ -->
+    <section id="halftone-showcase" class="section-container halftone-section" aria-label="Engineering Scale and Portrait">
+      <div class="halftone-sticky-wrap">
+        <div class="halftone-stage">
+          <canvas id="halftone-canvas" aria-hidden="true"></canvas>
+
+          <div class="halftone-counter-box" id="halftone-counter-box">
+            <span class="halftone-counter-num" id="halftone-counter-num">4</span>
+            <span class="halftone-counter-sub" id="halftone-counter-sub">core domains</span>
+          </div>
+        </div>
+
+        <div class="halftone-finale-copy" id="halftone-finale-copy">
+          <div class="halftone-finale-eyebrow">2,000+ commits &amp; telemetry points</div>
+          <h2 class="halftone-finale-title">
+            The next build is yours<span class="halftone-finale-dot">.</span>
+          </h2>
+          <p class="halftone-finale-sub">Arka Datta &bull; Robotics &bull; Full-Stack &bull; AI / ML</p>
+          <a href="contact.html" class="halftone-cta-btn" aria-label="Start a conversation">
+            <span>Initialize Contact</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
       </div>
     </section>
 

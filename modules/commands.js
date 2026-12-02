@@ -13,6 +13,14 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+function goTo(url) {
+  if (typeof window.arkaNavigate === 'function') {
+    window.arkaNavigate(url);
+  } else {
+    window.location.href = url;
+  }
+}
+
 export const COMMAND_ITEMS = [
   {
     group: 'Projects',
@@ -20,7 +28,7 @@ export const COMMAND_ITEMS = [
     title: 'ZeroEgress — Air-Gapped File Utilities',
     desc: 'Air-gapped local processing suite & native distribution portal',
     badge: 'Systems / Security',
-    action: () => { window.location.href = 'projects/zeroegress.html'; }
+    action: () => goTo('projects/zeroegress.html')
   },
   {
     group: 'Projects',
@@ -28,7 +36,7 @@ export const COMMAND_ITEMS = [
     title: 'FogBot — Autonomous Pilot Rover',
     desc: 'SIH 2026 (NMDC Limited) autonomous scout rover & 3D WebGL twin',
     badge: 'Robotics / IoT',
-    action: () => { window.location.href = 'projects/fogbot.html'; }
+    action: () => goTo('projects/fogbot.html')
   },
   {
     group: 'Projects',
@@ -36,7 +44,7 @@ export const COMMAND_ITEMS = [
     title: 'AI Chatbot for Movie Reviews',
     desc: 'FastAPI NLP agent developed during IIT Kanpur AI/ML internship',
     badge: 'AI / ML',
-    action: () => { window.location.href = 'projects/movie-review-qa.html'; }
+    action: () => goTo('projects/movie-review-qa.html')
   },
   {
     group: 'Projects',
@@ -44,7 +52,7 @@ export const COMMAND_ITEMS = [
     title: 'Automated Toll Gate Development',
     desc: 'Sensor arrays & microcontroller automated vehicle transit',
     badge: 'Robotics',
-    action: () => { window.location.href = 'projects/toll-gate.html'; }
+    action: () => goTo('projects/toll-gate.html')
   },
   {
     group: 'Projects',
@@ -52,7 +60,7 @@ export const COMMAND_ITEMS = [
     title: 'Miniature 4 DOF Robotic Arm',
     desc: 'Master-slave potentiometer mimic control with forward kinematics',
     badge: 'Robotics',
-    action: () => { window.location.href = 'projects/robotic-arm.html'; }
+    action: () => goTo('projects/robotic-arm.html')
   },
   {
     group: 'Projects',
@@ -60,7 +68,7 @@ export const COMMAND_ITEMS = [
     title: 'VM Automobiles Website',
     desc: 'Luxury car brand experience with cinematic 3-pane overlay navigation',
     badge: 'Web Dev',
-    action: () => { window.location.href = 'projects/vm-automobiles.html'; }
+    action: () => goTo('projects/vm-automobiles.html')
   },
   {
     group: 'Navigation',

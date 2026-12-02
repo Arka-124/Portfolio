@@ -1,5 +1,8 @@
 import { initAudio, initSfxControls } from './modules/sfx.js';
 import { initTheme } from './modules/themes.js';
+import { initDotPreloader } from './modules/preloader.js';
+import { initKineticInterlude } from './modules/kinetic.js';
+import { initHalftoneShowcase } from './modules/halftone.js';
 import { initResumeModal, closeResumeModal } from './modules/resume.js';
 import { initCommandPalette, openCommandPalette, closeCommandPalette } from './modules/commands.js';
 import { initProjectFilters, initCardTilt } from './modules/projects.js';
@@ -15,6 +18,9 @@ import {
 import { initAboutSpotlight, initAboutActionPills, initTileHoverSfx } from './modules/about.js';
 
 function initAll() {
+  initDotPreloader();
+  initKineticInterlude();
+  initHalftoneShowcase();
   initSfxControls();
   initTheme();
   initResumeModal();

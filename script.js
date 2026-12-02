@@ -27,14 +27,22 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!card.hasAttribute('role')) card.setAttribute('role', 'link');
     if (!card.hasAttribute('tabindex')) card.setAttribute('tabindex', '0');
 
-    card.addEventListener('click', () => {
-      window.location.href = url;
+    card.addEventListener('click', (e) => {
+      if (typeof window.arkaNavigate === 'function') {
+        window.arkaNavigate(url, e);
+      } else {
+        window.location.href = url;
+      }
     });
 
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        window.location.href = url;
+        if (typeof window.arkaNavigate === 'function') {
+          window.arkaNavigate(url);
+        } else {
+          window.location.href = url;
+        }
       }
     });
   });

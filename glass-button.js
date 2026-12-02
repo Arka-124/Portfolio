@@ -104,8 +104,12 @@ export function initGlassButton(container, linkTarget = 'contact.html') {
 
     if (linkTarget) {
       container.style.cursor = 'pointer';
-      container.addEventListener('click', () => {
-        window.location.href = linkTarget;
+      container.addEventListener('click', (e) => {
+        if (typeof window.arkaNavigate === 'function') {
+          window.arkaNavigate(linkTarget, e);
+        } else {
+          window.location.href = linkTarget;
+        }
       });
     }
   } catch (err) {
