@@ -1356,86 +1356,84 @@ html.preloader-active .dot-preloader {
 }
 
 /* ============================================================
-   11. SCALE MATRIX -> HALFTONE PORTRAIT MORPH
+   11. SCALE MATRIX -> HALFTONE PORTRAIT MORPH (FULL-BLEED)
    ============================================================ */
 .halftone-section {
   position: relative;
   z-index: 11;
   background-color: var(--bg);
-  padding-top: 0;
-  padding-bottom: 0;
+  padding: 0 !important;
+  width: 100%;
+}
+
+.halftone-sticky-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
 }
 
 @media (min-width: 961px) {
   .halftone-section {
-    min-height: 225vh;
+    min-height: 245vh;
   }
   .halftone-sticky-wrap {
     position: sticky;
     top: 0;
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3.5rem;
-    align-items: center;
-    padding: 5rem 0;
+    height: 100vh;
+    width: 100%;
   }
 }
 
 @media (max-width: 960px) {
   .halftone-sticky-wrap {
+    min-height: 82vh;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 2rem;
-    padding: 4rem 0;
-    text-align: center;
+    justify-content: flex-end;
+    padding: 3rem 6%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .halftone-section {
-    min-height: auto !important;
+    min-height: 90vh !important;
   }
   .halftone-sticky-wrap {
-    position: static !important;
-    min-height: auto !important;
+    position: relative !important;
+    height: 90vh !important;
   }
-}
-
-.halftone-stage {
-  position: relative;
-  width: min(480px, 84vw);
-  aspect-ratio: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto;
 }
 
 #halftone-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   display: block;
-  border-radius: 20px;
+  pointer-events: none;
 }
 
 .halftone-counter-box {
   position: absolute;
-  inset: auto;
-  background: rgba(10, 10, 10, 0.88);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(10, 10, 10, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  padding: 1rem 2.2rem;
-  border-radius: 14px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 1.1rem 2.6rem;
+  border-radius: 16px;
   text-align: center;
   pointer-events: none;
+  z-index: 3;
   transition: opacity 0.2s ease;
 }
 
 .halftone-counter-num {
   display: block;
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -2px;
@@ -1445,25 +1443,41 @@ html.preloader-active .dot-preloader {
 .halftone-counter-sub {
   display: block;
   font-family: 'Space Grotesk', monospace;
-  font-size: 0.72rem;
-  letter-spacing: 1px;
+  font-size: 0.74rem;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
   color: var(--accent);
-  margin-top: 0.35rem;
+  margin-top: 0.4rem;
 }
 
 .halftone-finale-copy {
+  position: absolute;
+  left: 8%;
+  bottom: 11%;
+  z-index: 4;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0.85rem;
+  max-width: 520px;
+  padding: 1.5rem 2rem;
+  border-radius: 20px;
+  background: radial-gradient(circle at 20% 50%, rgba(10, 10, 10, 0.88), rgba(10, 10, 10, 0.65));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   opacity: 0;
   transition: opacity 0.25s ease;
 }
 
 @media (max-width: 960px) {
   .halftone-finale-copy {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    margin: 0 auto;
     align-items: center;
+    text-align: center;
+    width: 100%;
   }
 }
 
