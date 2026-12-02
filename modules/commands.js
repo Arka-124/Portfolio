@@ -40,6 +40,14 @@ export const COMMAND_ITEMS = [
   },
   {
     group: 'Projects',
+    id: 'proj-target-robot',
+    title: 'Autonomous Target Detection & Marking Robot',
+    desc: 'UNMAS-aligned 4WD testbed with pulse induction, 2D LiDAR & 1-DOF marker',
+    badge: 'Autonomous Robotics',
+    action: () => goTo('projects/target-marking-robot.html')
+  },
+  {
+    group: 'Projects',
     id: 'proj-movie-qa',
     title: 'AI Chatbot for Movie Reviews',
     desc: 'FastAPI NLP agent developed during IIT Kanpur AI/ML internship',

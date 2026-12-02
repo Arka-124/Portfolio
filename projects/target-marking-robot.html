@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autonomous Target Detection &amp; Marking Robot | Arka Datta</title>
+  <meta name="description" content="Modular 4WD autonomous survey rover aligned with UNMAS/IMAS technical survey principles — Pulse Induction sensing, 2D LiDAR + IMU fusion, dual-controller stack, and 1-DOF stand-off marking.">
+  <link rel="canonical" href="https://arka-124.github.io/Portfolio/projects/target-marking-robot.html">
+  <link rel="icon" type="image/png" href="../logo/favicon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://arka-124.github.io/Portfolio/projects/target-marking-robot.html">
+  <meta property="og:title" content="Autonomous Target Detection &amp; Marking Robot | Arka Datta">
+  <meta property="og:description" content="Safety-compliant academic testbed aligned with UNMAS/IMAS survey principles achieving 95% shallow steel detection and 75% clutter rejection within a ₹22,400 budget.">
+  <meta property="og:image" content="https://arka-124.github.io/Portfolio/images/og-image.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Autonomous Target Detection &amp; Marking Robot | Arka Datta">
+  <meta name="twitter:description" content="Modular 4WD ground testbed with Raspberry Pi 4/5 + Arduino Mega/ESP32, pulse induction sensing, and 1-DOF non-contact flag marking.">
+  <meta name="twitter:image" content="https://arka-124.github.io/Portfolio/images/og-image.jpg">
+
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('arka_portfolio_theme');
+        if (savedTheme) {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../cursor.css">
+  <link rel="stylesheet" href="project.css">
+  <style>
+    .bench-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .bench-row {
+      display: grid;
+      grid-template-columns: 190px 1fr 56px;
+      gap: 0.85rem;
+      align-items: center;
+      font-size: 0.76rem;
+    }
+    .bench-lbl {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .bench-track {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bench-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+    .bench-fill.clutter {
+      background: rgba(230, 227, 216, 0.45);
+      box-shadow: none;
+    }
+    .bench-val {
+      text-align: right;
+      font-family: monospace;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .eq-banner {
+      font-family: 'Courier New', monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--accent-border);
+      padding: 0.85rem 1.15rem;
+      border-radius: 6px;
+      margin: 0.75rem 0;
+      display: inline-block;
+    }
+    @media (max-width: 600px) {
+      .bench-row {
+        grid-template-columns: 1fr 48px;
+      }
+      .bench-lbl {
+        grid-column: span 2;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+  <script src="../cursor.js" defer></script>
+
+  <main class="wrapper" role="main">
+    <div class="grid-container">
+
+      <!-- Top bar: back arrow & project indicator -->
+      <header class="header-bar" role="banner">
+        <a href="../index.html#projects" aria-label="Back to Projects" style="color: var(--text); display: flex; align-items: center;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </a>
+        <span class="header-tag">Autonomous Robotics &bull; Capstone Testbed &bull; Nov 2026</span>
+      </header>
+
+      <!-- Hero title & overview -->
+      <section class="hero-title">
+        <h1>Target Marking Robot</h1>
+        <p class="hero-subtitle">Autonomous Target Detection &amp; Marking Robot: A safety-compliant, modular 4WD ground testbed strictly aligned with UNMAS / IMAS first-stage technical survey principles — isolating autonomous lane traversal, pulse induction sensing, spatial coordinate logging, and non-contact 1-DOF physical flag marking over inert simulants with zero live explosive contact.</p>
+      </section>
+
+      <!-- Card 1: Mobility & Packaging -->
+      <div class="grid-item detail-card">
+        <div class="label-row">
+          <span>01 // Mobility Layer</span>
+          <span class="arrow">&rarr;</span>
+        </div>
+        <div class="content-main">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+            <circle cx="7" cy="18" r="2"></circle>
+            <circle cx="17" cy="18" r="2"></circle>
+            <line x1="7" y1="6" x2="7" y2="10"></line>
+            <line x1="17" y1="6" x2="17" y2="10"></line>
+          </svg>
+          <p class="detail-text" style="font-size: 1rem;">380 &times; 320 mm 4WD Chassis</p>
+          <p class="sub-text">Low-inertia metal frame powered by 4&times; 12V 300 RPM DC geared motors and optical wheel encoders. Centerline-bottom Li-ion placement prevents forward pitching during stand-off halts and zero-radius skid-steer turns.</p>
+        </div>
+      </div>
+
+      <!-- Card 2: Perception Array -->
+      <div class="grid-item detail-card">
+        <div class="label-row">
+          <span>02 // Perception Layer</span>
+          <span class="arrow">&rarr;</span>
+        </div>
+        <div class="content-main">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="3" x2="12" y2="7"></line>
+          </svg>
+          <p class="detail-text" style="font-size: 1rem;">Pulse Induction + 2D LiDAR</p>
+          <p class="sub-text">Custom CAD-bracketed pulse induction coil rigidly cantilevered at a fixed 25 mm ground clearance, paired with 2D LiDAR / ultrasonic array (300 mm forward safety halt buffer), IMU heading, and Pi camera telemetry.</p>
+        </div>
+      </div>
+
+      <!-- Card 3: Asymmetric Dual-Controller -->
+      <div class="grid-item detail-card">
+        <div class="label-row">
+          <span>03 // Intelligence Stack</span>
+          <span class="arrow">&rarr;</span>
+        </div>
+        <div class="content-main">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+            <rect x="9" y="9" width="6" height="6"></rect>
+            <line x1="9" y1="1" x2="9" y2="4"></line>
+            <line x1="15" y1="1" x2="15" y2="4"></line>
+            <line x1="9" y1="20" x2="9" y2="23"></line>
+            <line x1="15" y1="20" x2="15" y2="23"></line>
+          </svg>
+          <p class="detail-text" style="font-size: 1rem;">RPi 4/5 + Arduino / ESP32</p>
+          <p class="sub-text">Raspberry Pi handles Linux LiDAR occupancy mapping and telemetry logs, offloading deterministic encoder interrupts, closed-loop PID motor PWM, induction ADC polling, and servo timing to Arduino Mega / ESP32.</p>
+        </div>
+      </div>
+
+      <!-- Card 4: Decoupled Response & Power Safety -->
+      <div class="grid-item detail-card">
+        <div class="label-row">
+          <span>04 // Response &amp; Power</span>
+          <span class="arrow">&rarr;</span>
+        </div>
+        <div class="content-main">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+            <line x1="4" y1="22" x2="4" y2="15"></line>
+          </svg>
+          <p class="detail-text" style="font-size: 1rem;">1-DOF Marker &bull; ₹22,400 BOM</p>
+          <p class="sub-text">Eliminates tipping-prone 5/6-DOF arms in favor of a decoupled MG996R servo flag dropper. Dual isolated 5V buck rails (5A Pi + 3A logic/servo), BTS7960 43A H-bridge, 15A fuse, and latching hardware E-stop.</p>
+        </div>
+      </div>
+
+      <!-- Card 5: Wide - Sensor Fusion Heuristic -->
+      <div class="grid-item detail-card wide">
+        <div class="label-row">
+          <span>Sensor Fusion Confidence Heuristic</span>
+          <span class="arrow">&rarr;</span>
+        </div>
+        <div class="content-main">
+          <div class="eq-banner">C_target = S_metal + S_proximity + S_temporal &minus; P_noise</div>
+          <p class="sub-text">Rather than relying on noise-prone analog thresholds, each polling cycle weights normalized induction amplitude against calibrated substrate baseline, forward ranging proximity, and multi-sample temporal persistence while penalizing transient clutter spikes:</p>
+          <div class="feature-list" style="margin-top: 1rem;">
+            <div class="feature-item"><span class="feature-index">75%+</span> High Confidence: Immediate stand-off halt, 1-DOF flag release beside footprint, and coordinate broadcast.</div>
+            <div class="feature-item"><span class="feature-index">45–74%</span> Medium Confidence: Controlled halt, slow secondary verification sweep, and occupancy grid operator flag.</div>
+            <div class="feature-item"><span class="feature-index">&lt;45%</span> Low Confidence: Rejected as ambient foil/nail clutter; rover maintains unobstructed lane-sweep velocity.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6: Wide - Empirical Sandbox Validation -->
+      <div class="grid-item detail-card wide">
+        <div class="label-row">
+          <span>Empirical Sandbox Validation (6.0 m &times; 2.0 m Arena &bull; 20+ Runs / Config)</span>
+          <span class="arrow">&rarr;</span>
+        </div>
+        <div class="content-main" style="margin-top: 1.5rem;">
+          <p class="detail-text" style="font-size: 1.25rem; margin-bottom: 1rem;">
+            90%+ True-Positive Metallic Detection &bull; 75% Clutter Rejection
+          </p>
+          <div class="bench-bars">
+            <div class="bench-row">
+              <span class="bench-lbl">Shallow Mild Steel Disc (15 mm)</span>
+              <div class="bench-track"><div class="bench-fill" style="width: 95%;"></div></div>
+              <span class="bench-val">95%</span>
+            </div>
+            <div class="bench-row">
+              <span class="bench-lbl">Surface Inert Casing (0 mm Flush)</span>
+              <div class="bench-track"><div class="bench-fill" style="width: 90%;"></div></div>
+              <span class="bench-val">90%</span>
+            </div>
+            <div class="bench-row">
+              <span class="bench-lbl">Buried Copper Pipe (35 mm Depth)</span>
+              <div class="bench-track"><div class="bench-fill" style="width: 85%;"></div></div>
+              <span class="bench-val">85%</span>
+            </div>
+            <div class="bench-row">
+              <span class="bench-lbl">Foil &amp; Loose Nail Clutter (Trigger Rate)</span>
+              <div class="bench-track"><div class="bench-fill clutter" style="width: 25%;"></div></div>
+              <span class="bench-val">25%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project Contributors -->
+      <div class="grid-item contributors-section">
+        <div class="label-row">
+          <span>Capstone Engineering Team &bull; USAR GGSIPU</span>
+          <span class="arrow">&rarr;</span>
+        </div>
+        <div class="content-main">
+          <p class="detail-text" style="font-size: 1.2rem;">
+            B.Tech Automation &amp; Robotics &bull; November 2026
+          </p>
+          <div class="contributors-grid">
+            <div class="contributor-card">
+              <span class="contributor-role lead">Team Member</span>
+              <p class="contributor-name">Arka Datta</p>
+              <p class="contributor-sub">00519052024</p>
+            </div>
+            <div class="contributor-card">
+              <span class="contributor-role">Team Member</span>
+              <p class="contributor-name">Nitin Kumar</p>
+              <p class="contributor-sub">028291052024</p>
+            </div>
+            <div class="contributor-card">
+              <span class="contributor-role">Team Member</span>
+              <p class="contributor-name">Somesh Mishra</p>
+              <p class="contributor-sub">02619052024</p>
+            </div>
+            <div class="contributor-card">
+              <span class="contributor-role">Team Member</span>
+              <p class="contributor-name">Dipanshu Dahiya</p>
+              <p class="contributor-sub">02019052024</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom left: features & tag list -->
+      <div class="grid-item bottom-left">
+        <span class="section-title">Custom CAD &amp; Control Highlights</span>
+        <div class="feature-list">
+          <div class="feature-item"><span class="feature-index">01</span> 5 Custom CAD Sub-Assemblies: Cross-bridge mount, 25 mm coil bracket, vented controller housing, slotted lid &amp; 1-DOF servo clevis</div>
+          <div class="feature-item"><span class="feature-index">02</span> Dual-Rail Brownout Immunity: Star-topology ground with isolated 5V/5A &amp; 5V/3A bucks shielding RPi &amp; ADC from motor spikes</div>
+          <div class="feature-item"><span class="feature-index">03</span> 5-Stage Firmware Roadmap: Teleoperation &rarr; PID Encoder Odometry &rarr; 300 mm Obstacle Halt &rarr; Coil Calibration &rarr; Autonomous Drop</div>
+          <div class="feature-item"><span class="feature-index">04</span> Multi-Substrate Tested: Validated across calibrated dry sand, dry soil, and fine gravel beds</div>
+        </div>
+
+        <div class="tag-list" style="margin-top: 2rem;">
+          <span class="tag">Raspberry Pi 4/5</span>
+          <span class="tag">Arduino Mega / ESP32</span>
+          <span class="tag">Pulse Induction</span>
+          <span class="tag">2D LiDAR</span>
+          <span class="tag">Sensor Fusion</span>
+          <span class="tag">PID Odometry</span>
+          <span class="tag">MG996R 1-DOF</span>
+          <span class="tag">BTS7960 43A</span>
+          <span class="tag">C / C++</span>
+          <span class="tag">CAD &amp; 3D Printing</span>
+          <span class="tag">UNMAS / IMAS</span>
+        </div>
+      </div>
+
+      <!-- Bottom right: pull-quote + fluid glass -->
+      <div class="grid-item bottom-right"
+           style="flex-direction: column; justify-content: space-between; align-items: flex-start;">
+        <div style="max-width: 260px; position: relative; z-index: 2; background: rgba(10, 10, 10, 0.55); backdrop-filter: blur(6px); padding: 0.75rem 0.9rem; border-radius: 8px;">
+          <p class="section-title" style="margin-bottom: 0.5rem;">Operational Scope</p>
+          <p class="sub-text" style="margin-top: 0; color: #c4c2ba;">UNMAS / IMAS First-Stage Technical Survey Alignment. Strictly inert simulants (mild steel, copper, aluminum, PVC) with latching 15A hardware E-stop. Total academic build cost: ₹22,400.</p>
+        </div>
+
+        <div class="address-block" style="width: 100%; position: relative; z-index: 2;">
+          <p style="font-size: 0.6rem; text-align: right; margin-bottom: 0.5rem; color: #888;">UNMAS ALIGNED TESTBED</p>
+          <div class="serif-display" style="text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);">
+            detect safely,<br>
+            mark without contact
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 2rem; margin-top: 1rem; font-size: 0.6rem; text-transform: uppercase;">
+            <span>Capstone<br>Nov 2026</span>
+            <span>Robotics &amp; Sensor Fusion</span>
+          </div>
+        </div>
+
+        <!-- Fluid Glass background -->
+        <div id="fluid-glass-container"
+             style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; z-index: 0; pointer-events: none; opacity: 0.65;">
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script type="module" src="../glass-button.js"></script>
+</body>
+</html>

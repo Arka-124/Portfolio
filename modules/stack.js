@@ -78,6 +78,7 @@ export const TECH_DATA = {
     desc: 'PyTorch neural networks, TF-IDF vectorization, scikit-learn models, and automation scripts.',
     projects: [
       { name: 'Movie Review Q&A Agent', link: 'projects/movie-review-qa.html' },
+      { name: 'Target Marking Robot', link: 'projects/target-marking-robot.html' },
       { name: 'IIT Kanpur ML Models', link: '#projects' }
     ]
   },
@@ -86,6 +87,7 @@ export const TECH_DATA = {
     role: 'Bare-Metal Embedded Computing',
     desc: 'Microcontroller firmware, hardware timer interrupts, and sensor bus communication.',
     projects: [
+      { name: 'Target Marking Robot', link: 'projects/target-marking-robot.html' },
       { name: 'Automated Toll Gate', link: 'projects/toll-gate.html' },
       { name: 'Robotic Arm Firmware', link: 'projects/robotic-arm.html' }
     ]
@@ -95,6 +97,7 @@ export const TECH_DATA = {
     role: 'Robotics Kinematics & Systems',
     desc: 'Forward/inverse kinematics calculation, real-time potentiometer mimic loops, and ROS nodes.',
     projects: [
+      { name: 'Target Marking Robot', link: 'projects/target-marking-robot.html' },
       { name: '4-DOF Miniature Arm', link: 'projects/robotic-arm.html' }
     ]
   },

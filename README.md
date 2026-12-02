@@ -62,11 +62,14 @@ Portfolio/
 │   ├── projects.js         # Category filtering & 3D glare card tilt
 │   ├── stack.js            # Interactive stack inspector & project pulse
 │   ├── hero.js             # Radar proximity, click ping, text scrambler & IST clock
-│   └── about.js            # Frosted glass spotlight & action pills
+│   ├── about.js            # Frosted glass spotlight & action pills
+│   ├── preloader.js        # Dot-birth initial preloader & AD. logo snap
+│   ├── kinetic.js          # Prefix-locked scroll interlude & SVG glyphs
+│   └── halftone.js         # Exponential dot-matrix to halftone portrait canvas
 ├── vendor/                 # Self-hosted external dependencies
 │   └── three.module.min.js # Three.js r160 ES module (zero external CDN reliance)
 ├── script.js               # Scroll-reveal, GSAP parallax, nav tint & drawer
-├── cursor.js               # Dual-ring cyber cursor tracker
+├── cursor.js               # Dual-ring cyber cursor tracker & CAD reticle
 ├── styles.css              # Main design system and brutalist layouts
 ├── contact.css             # Contact page styling
 ├── cursor.css              # Cursor styles
@@ -75,6 +78,7 @@ Portfolio/
 │   ├── project.css         # Shared brutalist layout for project detail pages
 │   ├── fogbot.html         # FogBot — Autonomous Pilot Rover (with YouTube embed)
 │   ├── zeroegress.html     # ZeroEgress — Air-Gapped File Utilities & OS Distributor
+│   ├── target-marking-robot.html # UNMAS-aligned Autonomous Target Detection & Marking Robot
 │   ├── robotic-arm.html    # Miniature 4-DOF Robotic Arm with potentiometer mimic
 │   ├── toll-gate.html      # Automated Toll Gate Development
 │   ├── movie-review-qa.html# AI Chatbot for Movie Reviews (FastAPI / NLP)
