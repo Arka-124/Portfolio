@@ -1,7 +1,7 @@
 /**
  * Full-Bleed Exponential Scale Dot Matrix -> High-Contrast Halftone Portrait Morph
  * Spans the entire viewport section (100% width x 100vh) and resolves into a tight,
- * contrast-enhanced halftone headshot sampled from images/hero-photo.webp.
+ * contrast-enhanced halftone headshot sampled from images/portrait-halftone.png.
  */
 const THEME_ACCENT_HEX = {
   cyan: '#00f0ff',
@@ -42,7 +42,7 @@ export function initHalftoneShowcase() {
   const finaleWrapEl = document.getElementById('halftone-finale-copy');
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const PORTRAIT_RES = 64; // High-res headshot luminance lookup grid
+  const PORTRAIT_RES = 84; // High-res cutout portrait luminance lookup grid
 
   // Normalized luminance [0..1] + foreground presence [0..1]
   const portraitLum = new Float32Array(PORTRAIT_RES * PORTRAIT_RES);
@@ -59,9 +59,9 @@ export function initHalftoneShowcase() {
     }
   }
 
-  // Sample tight head-and-collar crop from hero-photo.webp with local edge enhancement
+  // Sample 1:1 editorial crop from transparent portrait-halftone.png with alpha masking & edge contrast
   const img = new Image();
-  img.src = 'images/hero-photo.webp';
+  img.src = 'images/portrait-halftone.png';
   img.onload = () => {
     try {
       const off = document.createElement('canvas');
@@ -70,18 +70,16 @@ export function initHalftoneShowcase() {
       const octx = off.getContext('2d', { willReadFrequently: true });
       if (!octx) return;
 
-      octx.fillStyle = '#000000';
-      octx.fillRect(0, 0, PORTRAIT_RES, PORTRAIT_RES);
+      octx.clearRect(0, 0, PORTRAIT_RES, PORTRAIT_RES);
 
       const sw = img.naturalWidth;
       const sh = img.naturalHeight;
-      // Tight crop focusing strictly on head, hair, glasses, beard, and upper collar
-      const sx = sw * 0.25;
-      const sy = sh * 0.005;
-      const cropW = sw * 0.50;
-      const cropH = sh * 0.48;
+      // Tight 1:1 aspect-locked crop framing curls, glasses, fist, watch & collar
+      const cropPx = Math.round(sw * 0.63);
+      const sx = Math.round(sw * 0.16);
+      const sy = Math.round(sh * 0.31);
 
-      octx.drawImage(img, sx, sy, cropW, cropH, 0, 0, PORTRAIT_RES, PORTRAIT_RES);
+      octx.drawImage(img, sx, sy, cropPx, cropPx, 0, 0, PORTRAIT_RES, PORTRAIT_RES);
       const data = octx.getImageData(0, 0, PORTRAIT_RES, PORTRAIT_RES).data;
 
       const rawLum = new Float32Array(PORTRAIT_RES * PORTRAIT_RES);
@@ -91,31 +89,29 @@ export function initHalftoneShowcase() {
         const r = data[i * 4];
         const g = data[i * 4 + 1];
         const b = data[i * 4 + 2];
+        const a = data[i * 4 + 3] / 255;
         const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
         rawLum[i] = lum;
-        // Background in hero-photo.webp is pure black (< 0.04)
-        const isFg = lum > 0.045;
+        // Alpha mask preserves dark curly hair silhouette cleanly
+        const isFg = a > 0.15;
         portraitMask[i] = isFg ? 1 : 0;
         if (isFg) fgSamples.push(lum);
       }
 
-      // Compute foreground 5th and 95th percentile to stretch facial contrast cleanly
+      // Stretch midtone-to-highlight contrast across foreground silhouette
       fgSamples.sort((a, b) => a - b);
-      const pLow = fgSamples[Math.floor(fgSamples.length * 0.06)] ?? 0.06;
+      const pLow = fgSamples[Math.floor(fgSamples.length * 0.06)] ?? 0.04;
       const pHigh = fgSamples[Math.floor(fgSamples.length * 0.94)] ?? 0.85;
       const span = Math.max(0.15, pHigh - pLow);
 
-      // Normalize + apply 3x3 unsharp local contrast so glasses rims, eyes, beard & hair separate crisply
       const norm = new Float32Array(PORTRAIT_RES * PORTRAIT_RES);
       for (let i = 0; i < rawLum.length; i++) {
-        if (!portraitMask[i]) {
-          norm[i] = 0;
-        } else {
-          norm[i] = clamp01((rawLum[i] - pLow) / span);
-        }
+        norm[i] = portraitMask[i] ? Math.pow(clamp01((rawLum[i] - pLow) / span), 0.82) : 0;
       }
 
       for (let y = 0; y < PORTRAIT_RES; y++) {
+        const nyNorm = y / (PORTRAIT_RES - 1);
+        const bottomFeather = 1 - clamp01((nyNorm - 0.88) / 0.12);
         for (let x = 0; x < PORTRAIT_RES; x++) {
           const idx = y * PORTRAIT_RES + x;
           if (!portraitMask[idx]) {
@@ -136,9 +132,9 @@ export function initHalftoneShowcase() {
             }
           }
           const avg = sum / cnt;
-          // Unsharp enhancement + subtle floor lift inside head silhouette so dark hair outlines stay visible
-          const sharpened = clamp01(norm[idx] + 0.7 * (norm[idx] - avg));
-          portraitLum[idx] = clamp01(0.16 + sharpened * 0.84);
+          const sharpened = clamp01(norm[idx] + 0.72 * (norm[idx] - avg));
+          portraitLum[idx] = clamp01((0.24 + sharpened * 0.76) * bottomFeather);
+          portraitMask[idx] = portraitMask[idx] * bottomFeather;
         }
       }
 
@@ -248,7 +244,7 @@ export function initHalftoneShowcase() {
     const accentRow = Math.floor((visibleRows - 2) * 0.76);
 
     const uniformRadius = Math.max(1.25, Math.min(cellSpacing * 0.21, 34));
-    const maxPortraitRadius = cellSpacing * 0.45;
+    const maxPortraitRadius = cellSpacing * 0.42;
     const ambientBgRadius = Math.max(0.85, cellSpacing * 0.08);
 
     for (let gy = -1; gy < visibleRows; gy++) {
