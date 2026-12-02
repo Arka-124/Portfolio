@@ -195,7 +195,8 @@ if (!isTouchDevice && cursorDot && cursorOutline) {
     '.floating-badge', '.social-link', '.copy-btn', '.back-arrow',
     '.hero-title', '.hero-eyebrow', '.about-action-pill', '.timeline-item',
     '.resume-btn', '.resume-modal-close', '.resume-action-btn', '.copy-coord-btn',
-    '.hero-cv-badge', '.theme-toggle-btn', '.dossier-stat', '.logo'
+    '.hero-cv-badge', '.theme-toggle-btn', '.dossier-stat', '.logo',
+    '.hud-scroll-rail', '.hud-rail-track', '.hud-rail-node'
   ].join(', ');
 
   document.addEventListener('mouseover', (e) => {
@@ -230,3 +231,254 @@ if (!isTouchDevice && cursorDot && cursorOutline) {
   document.body.classList.remove('custom-cursor-enabled');
   document.body.style.cursor = 'auto';
 }
+
+/* ============================================================
+   INTERACTIVE HUD TELEMETRY SCROLL RAIL (Replaces Native Scrollbars)
+   ============================================================ */
+(function initHudScrollRail() {
+  if (!document.body) return;
+
+  const rail = document.createElement('aside');
+  rail.id = 'hud-scroll-rail';
+  rail.className = 'hud-scroll-rail';
+  rail.setAttribute('role', 'slider');
+  rail.setAttribute('aria-label', 'Interactive page scroll telemetry');
+  rail.setAttribute('aria-valuemin', '0');
+  rail.setAttribute('aria-valuemax', '100');
+  rail.setAttribute('aria-valuenow', '0');
+  rail.tabIndex = 0;
+
+  const track = document.createElement('div');
+  track.className = 'hud-rail-track';
+
+  const fill = document.createElement('div');
+  fill.className = 'hud-rail-fill';
+
+  const thumb = document.createElement('div');
+  thumb.className = 'hud-rail-thumb';
+
+  const readout = document.createElement('div');
+  readout.className = 'hud-rail-readout';
+  readout.innerHTML = '<span class="hud-rail-pct">00%</span><span class="hud-rail-label">TOP</span>';
+
+  const pctEl = readout.querySelector('.hud-rail-pct');
+  const labelEl = readout.querySelector('.hud-rail-label');
+
+  track.appendChild(fill);
+  track.appendChild(thumb);
+  rail.appendChild(track);
+  rail.appendChild(readout);
+  document.body.appendChild(rail);
+
+  const LANDMARK_MAP = [
+    { selector: '#hero', label: 'HERO' },
+    { selector: '#origins', label: 'FOCUS' },
+    { selector: '#projects', label: 'PROJECTS' },
+    { selector: '#experience', label: 'EXPERIENCE' },
+    { selector: '#stack', label: 'STACK' },
+    { selector: '#halftone-showcase', label: 'PORTRAIT' },
+    { selector: '.site-footer', label: 'FOOTER' }
+  ];
+
+  const SUBPAGE_MAP = [
+    { selector: '.hero-title', label: 'OVERVIEW' },
+    { selector: '.detail-card.wide', label: 'ARCHITECTURE' },
+    { selector: '.video-section', label: 'DEMO' },
+    { selector: '.contributors-section', label: 'TEAM' },
+    { selector: '.bottom-left', label: 'SPECS' }
+  ];
+
+  let nodes = [];
+  let waypoints = [];
+  let idleTimer = null;
+  let isDragging = false;
+  let ticking = false;
+
+  function clamp01(v) {
+    return Math.max(0, Math.min(1, v));
+  }
+
+  function getMaxScroll() {
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  function buildWaypoints() {
+    nodes.forEach((n) => n.el.remove());
+    nodes = [];
+    waypoints = [];
+
+    const maxScroll = getMaxScroll();
+    if (maxScroll < 80) {
+      rail.classList.add('is-hidden');
+      return;
+    }
+    rail.classList.remove('is-hidden');
+
+    const isMain = !!document.getElementById('hero');
+    const sourceMap = isMain ? LANDMARK_MAP : SUBPAGE_MAP;
+
+    sourceMap.forEach((item) => {
+      const target = document.querySelector(item.selector);
+      if (!target) return;
+      const top = Math.max(0, Math.min(maxScroll, target.getBoundingClientRect().top + window.scrollY));
+      const pct = (top / maxScroll) * 100;
+      waypoints.push({ target, label: item.label, top, pct });
+    });
+
+    // Deduplicate nodes clustered too close vertically (< 6%)
+    const filtered = [];
+    waypoints.sort((a, b) => a.pct - b.pct).forEach((wp) => {
+      const prev = filtered[filtered.length - 1];
+      if (!prev || Math.abs(wp.pct - prev.pct) >= 6) {
+        filtered.push(wp);
+      }
+    });
+    waypoints = filtered;
+
+    waypoints.forEach((wp) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hud-rail-node';
+      btn.style.top = `${wp.pct.toFixed(2)}%`;
+      btn.setAttribute('aria-label', `Jump to ${wp.label}`);
+
+      const tip = document.createElement('span');
+      tip.className = 'hud-rail-node-tip';
+      tip.textContent = wp.label;
+      btn.appendChild(tip);
+
+      btn.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+      });
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        wp.target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+      });
+
+      track.appendChild(btn);
+      nodes.push({ el: btn, wp });
+    });
+  }
+
+  function updateRail() {
+    ticking = false;
+    const maxScroll = getMaxScroll();
+    if (maxScroll < 80) {
+      rail.classList.add('is-hidden');
+      return;
+    }
+    rail.classList.remove('is-hidden');
+
+    const ratio = clamp01(window.scrollY / maxScroll);
+    const pct = ratio * 100;
+
+    fill.style.height = `${pct.toFixed(2)}%`;
+    thumb.style.top = `${pct.toFixed(2)}%`;
+    readout.style.top = `${Math.max(6, Math.min(94, pct)).toFixed(2)}%`;
+
+    const pctRounded = Math.round(pct);
+    rail.setAttribute('aria-valuenow', String(pctRounded));
+    if (pctEl) pctEl.textContent = `${String(pctRounded).padStart(2, '0')}%`;
+
+    let activeLabel = pctRounded < 3 ? 'TOP' : (pctRounded > 96 ? 'END' : 'SCROLL');
+    const scrollCenter = window.scrollY + window.innerHeight * 0.28;
+    for (let i = 0; i < waypoints.length; i++) {
+      if (scrollCenter >= waypoints[i].top) {
+        activeLabel = waypoints[i].label;
+      }
+    }
+    if (labelEl) labelEl.textContent = activeLabel;
+
+    nodes.forEach(({ el, wp }) => {
+      el.classList.toggle('is-passed', pct + 1.5 >= wp.pct);
+    });
+  }
+
+  function requestRailUpdate() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateRail);
+    }
+  }
+
+  function scrubToPointer(clientY) {
+    const rect = track.getBoundingClientRect();
+    const ratio = clamp01((clientY - rect.top) / Math.max(1, rect.height));
+    const maxScroll = getMaxScroll();
+    window.scrollTo({ top: ratio * maxScroll, behavior: 'instant' });
+    requestRailUpdate();
+  }
+
+  track.addEventListener('pointerdown', (e) => {
+    if (e.target && e.target.closest && e.target.closest('.hud-rail-node')) return;
+    isDragging = true;
+    rail.classList.add('is-dragging');
+    try {
+      track.setPointerCapture(e.pointerId);
+    } catch (_) {}
+    scrubToPointer(e.clientY);
+  });
+
+  track.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    scrubToPointer(e.clientY);
+  });
+
+  const endDrag = (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    rail.classList.remove('is-dragging');
+    try {
+      track.releasePointerCapture(e.pointerId);
+    } catch (_) {}
+  };
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+
+  rail.addEventListener('keydown', (e) => {
+    const step = window.innerHeight * 0.25;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+      e.preventDefault();
+      window.scrollBy({ top: e.key === 'PageDown' ? window.innerHeight * 0.85 : step, behavior: 'smooth' });
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+      e.preventDefault();
+      window.scrollBy({ top: -(e.key === 'PageUp' ? window.innerHeight * 0.85 : step), behavior: 'smooth' });
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      window.scrollTo({ top: getMaxScroll(), behavior: 'smooth' });
+    }
+  });
+
+  window.addEventListener('scroll', () => {
+    rail.classList.add('is-scrolling');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => rail.classList.remove('is-scrolling'), 900);
+    requestRailUpdate();
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    buildWaypoints();
+    requestRailUpdate();
+  }, { passive: true });
+
+  window.addEventListener('load', () => {
+    buildWaypoints();
+    requestRailUpdate();
+  });
+
+  // Recompute if filter tabs resize #projects height
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.closest && e.target.closest('.filter-tab')) {
+      setTimeout(() => {
+        buildWaypoints();
+        requestRailUpdate();
+      }, 480);
+    }
+  });
+
+  buildWaypoints();
+  updateRail();
+})();
