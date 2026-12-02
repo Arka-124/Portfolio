@@ -53,6 +53,11 @@
     }
     .code-comment { color: #666; }
 
+    /* Span full 4-column row so lower bento rows stay balanced with zero empty cells */
+    .mimic-card-full {
+      grid-column: 1 / -1;
+    }
+
     /* Interactive 4-DOF Master-Slave Mimic Simulator */
     .mimic-sim {
       display: grid;
@@ -178,7 +183,7 @@
       </div>
 
       <!-- Interactive Master-Slave Mimic Kinematics Simulator -->
-      <div class="grid-item detail-card wide">
+      <div class="grid-item detail-card mimic-card-full">
         <div class="label-row">
           <span>Interactive Mimic Telemetry — "Move It Once, It Moves Too"</span>
           <span class="arrow" id="mimic-phase-label">MASTER &rarr; SLAVE</span>
