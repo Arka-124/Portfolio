@@ -120,5 +120,5 @@ Navigate to `http://localhost:3000` (or `http://localhost:8000`) in your browser
 
 - **Email:** [arkadatta1531@gmail.com](mailto:arkadatta1531@gmail.com)
 - **LinkedIn:** [/in/arka-datta-88a961381](https://www.linkedin.com/in/arka-datta-88a961381/)
-- **GitHub:** [@Arka-124](https://github.com/Arka-124)
+- **GitHub:** [@Arka-124](https://github.com/Arka-124).
 - **Instagram:** [@notagain.arkaaa](https://www.instagram.com/notagain.arkaaa)
