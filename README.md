@@ -77,7 +77,7 @@ Portfolio/
 ├── projects/               # Detailed project deep-dive pages
 │   ├── project.css         # Shared brutalist layout for project detail pages
 │   ├── fogbot.html         # FogBot — Autonomous Pilot Rover (with YouTube embed)
-│   ├── zeroegress.html     # ZeroEgress — Air-Gapped File Utilities & OS Distributor
+│   ├── zeroegress.html     # ZeroEgress — private PDF & file tools
 │   ├── target-marking-robot.html # UNMAS-aligned Autonomous Target Detection & Marking Robot
 │   ├── robotic-arm.html    # Miniature 4-DOF Robotic Arm with potentiometer mimic
 │   ├── toll-gate.html      # Automated Toll Gate Development

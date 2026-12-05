@@ -25,9 +25,9 @@ export const COMMAND_ITEMS = [
   {
     group: 'Projects',
     id: 'proj-zeroegress',
-    title: 'ZeroEgress — Air-Gapped File Utilities',
-    desc: 'Air-gapped local processing suite & native distribution portal',
-    badge: 'Systems / Security',
+    title: 'ZeroEgress — Private PDF & File Tools',
+    desc: 'Free, open-source PDF & file tools. Your files never leave your device',
+    badge: 'Privacy / Open Source',
     action: () => goTo('projects/zeroegress.html')
   },
   {
@@ -144,7 +144,7 @@ export const COMMAND_ITEMS = [
     desc: 'Display engineering dossier and robotics background',
     badge: 'CLI Command',
     isTerminal: true,
-    action: () => 'ARKA DATTA // Robotics Engineer & Full-Stack Developer\nB.Tech Automation & Robotics (3rd Year, GGSIPU)\nSpecialization: Autonomous Systems, LiDAR, ROS, Air-Gapped Local Software'
+    action: () => 'ARKA DATTA // Robotics Engineer & Full-Stack Developer\nB.Tech Automation & Robotics (3rd Year, GGSIPU)\nSpecialization: Autonomous Systems, LiDAR, ROS, Privacy-First Software'
   },
   {
     group: 'Terminal Commands',
@@ -153,7 +153,7 @@ export const COMMAND_ITEMS = [
     desc: 'Print primary systems & software capabilities',
     badge: 'CLI Command',
     isTerminal: true,
-    action: () => 'PRIMARY SYSTEMS:\n- Robotics & Hardware: C, C++, ROS, Arduino, LiDAR Sensor Fusion, Kinematics\n- Full-Stack: Node.js, Express, React 19, TypeScript, MongoDB, Three.js/WebGL\n- AI & Data: Python, PyTorch, NLP, Scikit-learn, SQL, Tableau'
+    action: () => 'PRIMARY SYSTEMS:\n- Robotics & Hardware: C, C++, ROS, Arduino, LiDAR Sensor Fusion, Kinematics\n- Full-Stack: Node.js, Express, React 19, TypeScript, MongoDB, Three.js/WebGL\n- Desktop & Systems: Rust, Tauri, WebAssembly, FFmpeg\n- AI & Data: Python, PyTorch, NLP, Scikit-learn, SQL, Tableau'
   },
   {
     group: 'Terminal Commands',
@@ -162,7 +162,7 @@ export const COMMAND_ITEMS = [
     desc: 'Run system diagnostics & live IST telemetry',
     badge: 'CLI Command',
     isTerminal: true,
-    action: () => `SYSTEM HEALTH // REV 2.6\nCOORDINATES: 28.6139° N, 77.2090° E (Delhi)\nLOCAL TIME: ${new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata' })} IST\nNETWORK EGRESS: 0 B/s (Air-Gapped)\nSTATUS: ONLINE & ACTIVE`
+    action: () => `SYSTEM HEALTH // REV 2.6\nCOORDINATES: 28.6139° N, 77.2090° E (Delhi)\nLOCAL TIME: ${new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata' })} IST\nLATEST SHIP: ZeroEgress v3.10\nSTATUS: ONLINE & ACTIVE`
   },
   {
     group: 'Terminal Commands',

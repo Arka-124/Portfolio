@@ -63,13 +63,13 @@ EDUCATION:
   University School of Automation and Robotics (USAR), GGSIPU, Delhi
 
 EXPERIENCE & HONORS:
-- Winner: Smart India Hackathon (SIH) 2026 — NMDC Limited (Autonomous Scout Rover "FogBot")
+- Smart India Hackathon (SIH) 2026 — NMDC Limited, Autonomous Scout Rover "FogBot" (submitted, results pending)
 - AI/ML Research Intern: IIT Kanpur (FastAPI, Scikit-Learn, NLP)
 - IBM SkillsBuild AI & Data Intern
 
 FLAGSHIP PROJECTS:
 1. FogBot (Autonomous Pilot Rover): Multi-sensor fusion (LiDAR, ultrasonic, IMU), obstacle avoidance, 3D WebGL twin.
-2. ZeroEgress: Local air-gapped file utilities with zero network telemetry.
+2. ZeroEgress: Free, open-source PDF & file tools where files never leave the device (React, Rust/Tauri, WebAssembly).
 3. 4-DOF Robotic Arm: Dual-mode potentiometer mimic telemetry with ATmega328P.`;
       copyToClipboard(text, 'Full Dossier');
     });

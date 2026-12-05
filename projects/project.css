@@ -464,7 +464,7 @@ h1 {
   .live-preview-section { padding: 1.25rem 1rem; }
   .preview-iframe { height: 380px; }
   .browser-address-bar { max-width: none; font-size: 0.65rem; }
-  h1 { font-size: 14vw; }
+  h1 { font-size: 10.5vw; }
   .bottom-right { flex-direction: column; align-items: flex-start; gap: 2rem; }
   .address-block { text-align: left; }
   .serif-display { text-align: left; }

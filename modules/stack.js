@@ -38,13 +38,30 @@ export const TECH_DATA = {
       { name: 'ZeroEgress Engine', link: 'projects/zeroegress.html' }
     ]
   },
+  typescript: {
+    title: 'TypeScript',
+    role: 'Typed Application Code',
+    desc: 'Strictly typed React frontends, engine adapters, and Node.js tooling with unit tests in CI.',
+    projects: [
+      { name: 'ZeroEgress Web App', link: 'projects/zeroegress.html' }
+    ]
+  },
+  react: {
+    title: 'React',
+    role: 'Component UI',
+    desc: 'React 19 interfaces with Vite and Tailwind CSS: tool grids, converters, and download portals.',
+    projects: [
+      { name: 'ZeroEgress Web App', link: 'projects/zeroegress.html' },
+      { name: 'FogBot Digital Twin', link: 'projects/fogbot.html' }
+    ]
+  },
   nodejs: {
     title: 'Node.js',
     role: 'High-Concurrency Runtime',
     desc: 'Microservices, REST APIs, telemetry streams, and buffered POSIX file handles.',
     projects: [
       { name: 'FogBot IoT Command Center', link: 'projects/fogbot.html' },
-      { name: 'ZeroEgress Web Engine', link: 'projects/zeroegress.html' }
+      { name: 'VM Automobiles API', link: 'projects/vm-automobiles.html' }
     ]
   },
   express: {
@@ -101,10 +118,18 @@ export const TECH_DATA = {
       { name: '4-DOF Miniature Arm', link: 'projects/robotic-arm.html' }
     ]
   },
+  rust: {
+    title: 'Rust',
+    role: 'Native Desktop Backend',
+    desc: 'Tauri v2 desktop app: streaming file I/O, native FFmpeg jobs with GPU encoder detection, and signed auto-updates.',
+    projects: [
+      { name: 'ZeroEgress Desktop', link: 'projects/zeroegress.html' }
+    ]
+  },
   git: {
     title: 'Git',
     role: 'Version Control & Release Delivery',
-    desc: 'Deterministic version tagging, multi-branch collaboration, and GitHub Pages pipelines.',
+    desc: 'Version tagging, GitHub Actions release pipelines, and GitHub Pages deployments.',
     projects: [
       { name: 'ZeroEgress Portal', link: 'projects/zeroegress.html' },
       { name: 'FogBot Repository', link: 'projects/fogbot.html' }
